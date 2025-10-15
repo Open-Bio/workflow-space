@@ -1,0 +1,15 @@
+[submodule "DemoPackage"]
+	path = DemoPackage
+	url = https://github.com/Open-Bio/DemoPackage.git
+[submodule "FlowBasePackage"]
+	path = FlowBasePackage
+	url = https://github.com/Open-Bio/FlowBasePackage.git
+[submodule "OpenCVPackage"]
+	path = OpenCVPackage
+	url = https://github.com/Open-Bio/OpenCVPackage.git
+[submodule "PandasPackage"]
+	path = PandasPackage
+	url = https://github.com/Open-Bio/PandasPackage.git
+[submodule "uflow"]
+	path = uflow
+	url = https://github.com/Open-Bio/uflow.git
