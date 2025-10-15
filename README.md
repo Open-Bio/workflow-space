@@ -1,32 +1,28 @@
 # Workflow Space 项目
 
-这是一个包含多个Git子模块的工作流项目，用于管理和同步多个相关的GitHub仓库。
+这是一个包含多个Git子模块的工作流项目，用于管理和同步 [Open-Bio](https://github.com/Open-Bio) 组织下的多个相关仓库。
 
 ## 项目结构
 
 本项目包含以下子模块：
 
-- **DemoPackage** - 演示包
-- **FlowBasePackage** - 流程基础包
-- **OpenCVPackage** - OpenCV相关包
-- **PandasPackage** - Pandas数据处理包
-- **uflow** - 工作流核心库
+- **DemoPackage** - 演示包 ([Open-Bio/DemoPackage](https://github.com/Open-Bio/DemoPackage))
+- **FlowBasePackage** - 流程基础包 ([Open-Bio/FlowBasePackage](https://github.com/Open-Bio/FlowBasePackage))
+- **OpenCVPackage** - OpenCV相关包 ([Open-Bio/OpenCVPackage](https://github.com/Open-Bio/OpenCVPackage))
+- **PandasPackage** - Pandas数据处理包 ([Open-Bio/PandasPackage](https://github.com/Open-Bio/PandasPackage))
+- **uflow** - 工作流核心库 ([Open-Bio/uflow](https://github.com/Open-Bio/uflow))
 
-## 初始设置
+## 快速开始
 
-### 1. 克隆项目（包含子模块）
+### 克隆项目
 
 ```bash
-# 克隆主项目并同时初始化子模块
-git clone --recursive <主项目仓库URL>
-
-# 或者先克隆主项目，再初始化子模块
-git clone <主项目仓库URL>
+# 克隆主项目并同时初始化所有子模块
+git clone --recursive https://github.com/Open-Bio/workflow-space.git
 cd workflow-space
-git submodule update --init --recursive
 ```
 
-### 2. 如果已经克隆了主项目但没有子模块
+### 如果已经克隆了主项目但没有子模块
 
 ```bash
 cd workflow-space
@@ -35,78 +31,28 @@ git submodule update --init --recursive
 
 ## 日常使用
 
-### 更新所有子模块
+### 拉取最新更新
+
+```bash
+# 拉取主项目和所有子模块的最新更改（推荐）
+git pull --recurse-submodules
+
+# 或者分步执行
+git pull
+git submodule update --remote --merge
+```
+
+### 更新所有子模块到最新版本
 
 ```bash
 # 更新所有子模块到最新版本
 git submodule update --remote
 
-# 或者更新特定子模块
+# 更新特定子模块
 git submodule update --remote DemoPackage
 ```
 
-### 拉取主项目和所有子模块的最新更改
-
-```bash
-# 方法1：使用脚本（推荐）
-git pull --recurse-submodules
-
-# 方法2：分步执行
-git pull
-git submodule update --remote --merge
-```
-
-### 提交子模块更改
-
-```bash
-# 进入子模块目录
-cd DemoPackage  # 或其他子模块
-
-# 进行更改并提交
-git add .
-git commit -m "你的更改说明"
-git push
-
-# 返回主项目目录
-cd ..
-
-# 更新主项目中的子模块引用
-git add DemoPackage
-git commit -m "更新DemoPackage子模块"
-git push
-```
-
-### 添加新的子模块
-
-```bash
-# 添加新的子模块
-git submodule add <仓库URL> <目录名>
-
-# 例如：
-git submodule add https://github.com/username/new-package.git NewPackage
-```
-
-### 删除子模块
-
-```bash
-# 1. 删除.gitmodules中的条目
-git config -f .gitmodules --remove-section submodule.<子模块名>
-git config -f .git/config --remove-section submodule.<子模块名>
-
-# 2. 从Git索引中删除
-git rm --cached <子模块目录>
-
-# 3. 删除目录
-rm -rf <子模块目录>
-
-# 4. 提交更改
-git add .gitmodules
-git commit -m "删除子模块 <子模块名>"
-```
-
-## 常用命令参考
-
-### 查看子模块状态
+### 检查子模块状态
 
 ```bash
 # 查看所有子模块状态
@@ -116,7 +62,31 @@ git submodule status
 git submodule foreach git status
 ```
 
-### 子模块分支管理
+### 开发工作流
+
+```bash
+# 1. 拉取最新更新
+git pull --recurse-submodules
+
+# 2. 进入需要修改的子模块
+cd DemoPackage  # 或其他子模块
+
+# 3. 进行开发工作
+# ... 修改代码 ...
+
+# 4. 提交子模块更改
+git add .
+git commit -m "你的更改说明"
+git push
+
+# 5. 返回主项目并更新子模块引用
+cd ..
+git add DemoPackage
+git commit -m "更新DemoPackage子模块"
+git push
+```
+
+### 切换到特定分支
 
 ```bash
 # 进入子模块并切换到特定分支
@@ -127,25 +97,8 @@ git checkout <分支名>
 cd ..
 git add <子模块目录>
 git commit -m "更新子模块到 <分支名> 分支"
+git push
 ```
-
-### 强制更新子模块
-
-```bash
-# 强制更新所有子模块（会丢失本地更改）
-git submodule foreach git reset --hard
-git submodule update --remote
-```
-
-## 注意事项
-
-1. **子模块是独立的Git仓库**：每个子模块都有自己的Git历史，修改子模块内容需要在子模块目录内进行Git操作。
-
-2. **主项目只跟踪子模块的特定提交**：主项目只记录子模块的特定提交哈希，不会跟踪子模块内的文件内容。
-
-3. **团队协作**：团队成员需要确保在拉取主项目后运行 `git submodule update --init --recursive` 来获取子模块。
-
-4. **子模块更新**：当子模块有更新时，需要手动更新主项目中的子模块引用。
 
 ## 故障排除
 
@@ -173,16 +126,17 @@ git submodule foreach git branch
 git submodule foreach git checkout main
 ```
 
-## 项目维护
+## 重要提醒
 
-定期执行以下操作以保持项目同步：
+1. **子模块是独立的Git仓库**：每个子模块都有自己的Git历史，修改子模块内容需要在子模块目录内进行Git操作。
 
-1. 更新所有子模块到最新版本
-2. 测试所有子模块的兼容性
-3. 更新主项目的依赖配置
-4. 提交并推送所有更改
+2. **主项目只跟踪子模块的特定提交**：主项目只记录子模块的特定提交哈希，不会跟踪子模块内的文件内容。
+
+3. **团队协作**：团队成员克隆项目时使用 `git clone --recursive` 来获取所有子模块。
+
+4. **定期更新**：建议定期运行 `git pull --recurse-submodules` 来保持所有子模块同步。
 
 ---
 
-**最后更新**: $(date)
-**维护者**: 项目团队
+**项目地址**: [Open-Bio/workflow-space](https://github.com/Open-Bio/workflow-space)  
+**维护者**: [Open-Bio](https://github.com/Open-Bio) 组织
