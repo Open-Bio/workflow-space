@@ -6,3 +6,9 @@ members = [
     "PandasPackage",
     "OpenCVPackage",
 ]
+
+[dependency-groups]
+
+dev = [
+    "matplotlib>=3.10.7",
+]
